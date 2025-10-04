@@ -1,0 +1,302 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+@font-face {
+    font-family: 'PlayfairDisplay'; /* Name you want to use in CSS */
+    src: url('fonts/PlayfairDisplay-Italic-VariableFont_wght.ttf') format('truetype'), /* Use your font file names */
+         url('fonts/PlayfairDisplay-VariableFont_wght.ttf') format('truetype');  /* Provide other formats as needed */
+    font-weight: normal;
+    font-style: normal;
+}
+
+html, body {
+    height: 100vh;
+    overflow: hidden; /* Prevent scrolling */
+}
+
+body {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    font-family: sans-serif;
+    background-image: url(img/background.jpg);
+    background-size: cover;
+}
+
+/* Book */
+.book {
+    position: relative;
+    width: 400px;
+    height: 500px;
+    transition: transform 0.5s;
+  
+}
+
+.paper {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    perspective: 1500px;
+    z-index: 1;
+
+}
+.page-image {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.image-text {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    margin-right: 20px;
+    color: black;
+    font-size: 24px;
+    font-family: 'PlayfairDisplay';
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+.image-bottom-text {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    text-align: center;
+    color: black;
+    font-size: 18px;
+    font-family: 'PlayfairDisplay';
+    opacity: 0;
+    transition: opacity 0.5s;
+}
+
+#f3 .image-bottom-text:nth-child(1) {
+    bottom: 50px;
+}
+
+#f3 .image-bottom-text:nth-child(2) {
+    bottom: 20px;
+}
+
+.page-image .base-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Ensure the image scales properly within the container */
+    position: relative; /* Add this */
+}
+
+.page-image .overlay-image {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain; /* Ensure the image scales properly within the container */
+    z-index: 1; /* Add this to put the overlay image on top */
+}
+
+#b1 img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 1;
+}
+
+#f2 img{
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+#b2 img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+#f3 img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+#b3 img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+#f4 img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+#b4 img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+#glass-overlay {
+    transition: opacity 0.5s;
+}
+ 
+#img-b2 {
+    position: relative;
+    z-index: 0; /* position the image behind the glass overlay */
+}
+
+#glass-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url("glass-overlay");
+    background-size: cover;
+    background-position: center;
+    opacity: 0.75;
+    z-index: 1;
+    pointer-events: none; /* add this line */
+}
+
+#broken-image {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url("img/broken.png");
+    background-size: cover;
+    background-position: center;
+    opacity: 1; /* set the opacity of the broken image to 1 */
+}
+
+.broken-glass {
+    animation: shatter 0.5s forwards;
+}
+
+#broken-image {
+    display: none;
+}
+  
+@keyframes shatter {
+    0% {
+      transform: scale(1);
+    }
+    100% {
+      transform: scale(0.5) rotate(45deg);
+      opacity: 0;
+    }
+}
+
+#b1 {
+    box-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+}
+
+#b1 {
+    animation: lighting 2s infinite;
+  }
+  
+  @keyframes lighting {
+    0% {
+      box-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+    }
+    50% {
+      box-shadow: 0 0 20px rgba(255, 255, 255, 0.8);
+    }
+    100% {
+      box-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+    }
+}
+
+#lightning-canvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;  
+}
+
+#lightning {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: #000;
+    opacity: 0;
+    transition: opacity 0.5s;
+}
+  
+#lightning.flash {
+    opacity: 1;
+    transition: opacity 0.5s;
+}
+
+.front,
+.back {
+    background-color: white;
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    transform-origin: left;
+    transition: transform 0.5s;
+}
+
+.front {
+    z-index: 1;
+    backface-visibility: hidden;
+}
+
+.back {
+    z-index: 0;
+}
+
+.front-content,
+.back-content {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.back-content {
+    transform: rotateY(180deg)
+}
+
+/* Paper flip effect */
+.flipped .front,
+.flipped .back {
+    transform: rotateY(-180deg);
+    z-index: 10;
+}
+
+/* Paper stack order */
+#p1 {
+    z-index: 3;
+}
+
+#p2 {
+    z-index: 2;
+}
+
+#p3 {
+    z-index: 1;
+}

@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Magic Awakened: Book of Spells</title>
+    <link rel="stylesheet" href="./style.css">
+    <script src="./main.js" defer></script>
+    <script src="https://kit.fontawesome.com/6a76458ce7.js" crossorigin="anonymous"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <link rel="preload" href="img/bookcover.jpeg" as="image">
+    <link rel="preload" href="img/Hogwarts-Logo.png" as="image">
+    <link rel="preload" href="img/pageBackground.jpg" as="image">
+</head>
+<body>
+    <audio id="myAudio" autoplay loop>
+         <source src="audio/hedwigs-theme.mp3" type="audio/mp3">
+    </audio>
+    <!-- Book -->
+    <div id="book" class="book">
+        <!-- Paper 1 -->
+        <div id="p1" class="paper">
+            <div class="front">
+                <div id="f1" class="front-content">
+                    <div class="page-image">
+                        <img src="img/bookcover.jpeg" alt="BackgroundImage" class="base-image">
+                        <img src="img/Hogwarts-Logo.png" alt="Hogwarts Logo" class="overlay-image">
+                        <audio id="audio-f1" src="audio/opening-book.mp3" type="audio/mp3"></audio>
+                    </div>
+                </div>
+            </div>
+            <div class="back">
+                <div id="b1" class="back-content">
+                    <img src="img/Crucio_Card.jpg" alt="SpellCrucio" id="img-b1">
+                    <div id="lightning"></div>
+                    <!--<canvas id="lighting-canvas" width="400" height="400"></canvas>-->
+                </div>
+            </div>
+        </div>
+        <!-- Paper 2 -->
+        <div id="p2" class="paper">
+            <div class="front">
+                <div id="f2" class="front-content">
+                    <img src="img/pageBackground.jpg" alt="frontImage2">
+                    <h2 class="image-text" data-text="Outlawed for its extremely cruel nature, the Cruciatus Curse is one of the three Unforgivable Curses and has been used to torture both wizard and Muggle alike by followers of the Dark Arts. Whilst not fatal in itself, its use can be devastating."></h2>
+                    <h6 class="image-bottom-text">'I torture'</h6>
+                </div>
+            </div>
+            <div class="back">
+                <div id="b2" class="back-content">
+                    <img src="img/Avada_Kedavra_Card.jpg" alt="Avada" id="img-b2">
+                    <img id="glass-overlay" src="img/Glass.png" alt="Glass Overlay">
+                      <div id="broken-image">
+                      </div>
+                </div>
+            </div>
+        </div>
+        <!-- Paper 3 -->
+        <div id="p3" class="paper">
+            <div class="front">
+                <div id="f3" class="front-content">
+                    <img src="img/pageBackground.jpg" alt="frontImage3">
+                    <h2 class="image-text" data-text="One of the three Unforgivable Curses outlawed under wizarding law, Avada Kedavra kills the victim on impact, instantaneously and painlessly, usually with a blinding flash of green light. There is no way to block the spell, and there is no counter-curse - it can only be dodged."></h2>
+                    <h6 class="image-bottom-text">אַבַדָא כְּדַברָא</h6>
+                    <h6 class="image-bottom-text">'Let the thing be destroyed'</h6>
+                </div>
+            </div>
+            <div class="back">
+                <div id="b3" class="back-content">
+                    <img src="img/Protego_Diabolica_Card.jpg" alt="Diablolica" id="img-b3">
+                </div>
+            </div>
+        </div>
+        <!-- Paper 4 -->
+        <div id="p4" class="paper">
+            <div class="front">
+                <div id="f4" class="front-content">
+                    <img src="img/pageBackground.jpg" alt="frontImage4">
+                    <h2 class="image-text" data-text="Protego Diabolica was the incantation of a powerful and dangerous protective dark charm that encircled the caster with a protective ring of black fire that incinerated the caster's enemies while leaving their allies unharmed. The spell was similar to the Fiendfyre curse, as it created a highly dangerous fire, including creating an entire pack of winged creatures that could be directed to an extent, and incinerate a large area"></h2>
+                    <h6 class="image-bottom-text">'I protect with Dark Magic'</h6>
+                </div>
+            </div>
+            <div class="back">
+                <div id="b4" class="back-content">
+                    <img src="img/backcover.jpeg" atl="BackCover">
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
